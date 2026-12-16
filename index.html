@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WorkBuddy 企业AI认知与选型课 · Level 01（2.5小时）</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Hairline 3px Fixed Top Progress Bar -->
+  <div class="top-progress" aria-hidden="true">
+    <div class="top-progress-fill" id="topProgressFill" style="width:0%;"></div>
+  </div>
+
+  <!-- Sleek 52px Translucent Presentation Top Bar -->
+  <header class="topbar">
+    <button type="button" class="brand" onclick="goToSlide(0)" title="返回课程封面">
+      <div class="brand-logo" id="brandLogo" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="9" fill="#0B2A4A"/>
+          <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="8.25" stroke="#2DD4BF" stroke-opacity="0.38" stroke-width="1.5"/>
+          <path d="M7.5 10.5L11.3 21.5L16 12.8L20.7 21.5L24.5 10.5" stroke="#F8FAFC" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="16" cy="9.2" r="1.5" fill="#2DD4BF"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title" id="brandTitle">WorkBuddy 企业AI认知与选型课</span>
+        <span class="brand-sub" id="brandSub">Level 01 · 理论认知与平台选型（2.5h · 20页）</span>
+      </div>
+    </button>
+
+    <nav class="course-tabs" aria-label="模块切换">
+      <button type="button" class="course-tab" data-course="overview" onclick="jumpToCourse('overview')">
+        <span class="dot" style="background:#0B1D33;"></span>总览
+      </button>
+      <button type="button" class="course-tab" data-course="m1" onclick="jumpToCourse('m1')">
+        <span class="dot" style="background:#0E9488;"></span>模块一·认知 (40m)
+      </button>
+      <button type="button" class="course-tab" data-course="m2" onclick="jumpToCourse('m2')">
+        <span class="dot" style="background:#1D63D8;"></span>模块二·选型 (40m)
+      </button>
+      <button type="button" class="course-tab" data-course="m3" onclick="jumpToCourse('m3')">
+        <span class="dot" style="background:#B46B06;"></span>模块三·场景ROI (40m)
+      </button>
+      <button type="button" class="course-tab" data-course="m4" onclick="jumpToCourse('m4')">
+        <span class="dot" style="background:#0F766E;"></span>模块四·治理产出 (30m)
+      </button>
+    </nav>
+
+    <div class="topbar-actions">
+      <button type="button" class="btn-tool" onclick="openDrawer()" title="打开完整课程目录 (M)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+          <circle cx="4" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="4" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="4" cy="18" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+        <span>目录</span>
+      </button>
+      <button type="button" class="btn-tool" id="btnNotes" onclick="toggleNotes()" title="讲师提词栏，投屏时默认收起 (N)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/>
+        </svg>
+        <span>讲师提词</span>
+      </button>
+      <button type="button" class="btn-tool" onclick="toggleFullscreen()" title="全屏投影演示 (F)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>
+        </svg>
+        <span>全屏</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <section class="stage-wrap">
+      <article class="slide-card" id="slideCard">
+        <div class="slide-header" id="slideHeader">
+          <div class="slide-header-main">
+            <div class="slide-meta-row">
+              <span class="badge badge-teal" id="slideCourseBadge"></span>
+              <span class="badge badge-navy" id="slideModuleTag"></span>
+            </div>
+            <h2 class="slide-title" id="slideTitle"></h2>
+            <p class="slide-subtitle" id="slideSubtitle"></p>
+          </div>
+          <div class="time-pill" id="slideTimeTag"></div>
+        </div>
+
+        <div class="slide-body" id="slideBody"></div>
+      </article>
+    </section>
+
+    <!-- Collapsible Speaker Teleprompter (Collapsed by default for clean projector view) -->
+    <aside class="notes-panel collapsed" id="notesPanel" aria-label="讲师提词器">
+      <div class="notes-head">
+        <h3>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/>
+          </svg>
+          <span>讲师提词器</span>
+        </h3>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <a class="btn-tool btn-tool-sm" id="teleprompterLink" href="teleprompter.html" target="_blank" rel="noopener" style="text-decoration:none;">手机提词页</a>
+          <button type="button" class="btn-tool btn-tool-sm" onclick="toggleNotes()">收起</button>
+        </div>
+      </div>
+      <div class="notes-content" id="notesContent"></div>
+    </aside>
+  </main>
+
+  <!-- Minimalist 48px Bottom Bar -->
+  <footer class="bottombar">
+    <div class="progress-wrap">
+      <span class="slide-counter" id="slideCounter">01 / 20</span>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width:0%;"></div>
+      </div>
+    </div>
+
+    <div class="bottom-hint" id="bottomHint">快捷键：← / → 翻页 · M 目录 · N 提词 · F 全屏</div>
+
+    <div class="nav-controls">
+      <button type="button" class="btn-nav" id="btnPrev" onclick="prevSlide()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        <span>上一页</span>
+      </button>
+      <button type="button" class="btn-nav primary" id="btnNext" onclick="nextSlide()">
+        <span>下一页</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Slide Directory Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <aside class="drawer" id="drawer" aria-label="课程目录">
+    <div class="drawer-head">
+      <strong class="drawer-head-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+        </svg>
+        <span>Level 01 完整目录（20 页）</span>
+      </strong>
+      <button type="button" class="btn-tool btn-icon" onclick="closeDrawer()" aria-label="关闭目录" title="关闭目录 (Esc)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-list" id="drawerList"></div>
+  </aside>
+
+  <!-- Fullscreen Screenshot Zoom Lightbox -->
+  <div class="lightbox-overlay" id="lightboxOverlay" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="放大查看 WorkBuddy 界面" />
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Slide Data & Engine -->
+  <script src="slides-l1-part1.js"></script>
+  <script src="slides-l1-part2.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
